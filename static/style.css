@@ -1,0 +1,199 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background-color: #f5f5f5;
+}
+
+#jeu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+#affichage-mot {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+.case-lettre {
+    width: 36px;
+    height: 44px;
+    border-bottom: 2px solid #333;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    padding-bottom: 2px;
+}
+
+.case-lettre.espace {
+    border-bottom: none;
+    width: 20px;
+}
+
+@keyframes apparition {
+    from { transform: scale(0.4); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+
+.lettre-apparue {
+    animation: apparition 0.25s ease-out forwards;
+}
+
+#mauvaises-lettres {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    min-height: 32px;
+}
+
+.badge-erreur {
+    font-size: 16px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: #fde8e8;
+    color: #c0392b;
+    border: 1px solid #e74c3c;
+}
+
+#clavier {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    max-width: 480px;
+}
+
+.touche {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    background-color: #fff;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.touche:hover:not(:disabled) {
+    background-color: #eee;
+}
+
+.touche:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.touche.correcte {
+    background-color: #d4edda;
+    color: #155724;
+    border-color: #28a745;
+}
+
+.touche.incorrecte {
+    background-color: #fde8e8;
+    color: #c0392b;
+    border-color: #e74c3c;
+}
+
+#zone-saisie {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+#zone-saisie input {
+    width: 50px;
+    height: 36px;
+    text-align: center;
+    font-size: 18px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+#zone-saisie button {
+    height: 36px;
+    padding: 0 16px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    background-color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#zone-saisie button:hover {
+    background-color: #eee;
+}
+
+#texte-vies {
+    font-size: 14px;
+    color: #555;
+    margin: 0;
+}
+
+#message-statut {
+    font-size: 20px;
+    font-weight: bold;
+    min-height: 28px;
+    text-align: center;
+}
+
+.lettre-revelee {
+    color: #c0392b;
+}
+
+#bouton-rejouer {
+    padding: 8px 24px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    background-color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#bouton-rejouer:hover {
+    background-color: #eee;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+}
+
+form input[type="text"] {
+    padding: 8px 12px;
+    font-size: 16px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    width: 220px;
+}
+
+form input[type="submit"] {
+    padding: 8px 24px;
+    font-size: 15px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    background-color: #fff;
+    cursor: pointer;
+}
+
+form input[type="submit"]:hover {
+    background-color: #eee;
+}

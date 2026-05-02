@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeu du pendu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{% if not started %}
+
+    <form action="/" method="post">
+        <input type="text" name="name" placeholder="Saisir votre nom." required>
+        <input type="submit" value="Continuer">
+    </form>
+
+{% else %}
+
+    <div id="jeu">
+
+        <svg viewBox="0 0 200 200" width="200" height="200">
+            <line x1="20" y1="190" x2="180" y2="190" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+            <line x1="60" y1="190" x2="60"  y2="10"  stroke="#333" stroke-width="3" stroke-linecap="round"/>
+            <line x1="60" y1="10"  x2="130" y2="10"  stroke="#333" stroke-width="3" stroke-linecap="round"/>
+            <line x1="130" y1="10" x2="130" y2="35"  stroke="#333" stroke-width="3" stroke-linecap="round"/>
+            {% if errors >= 1 %}<circle cx="130" cy="50" r="15" fill="none" stroke="#333" stroke-width="2.5"/>{% endif %}
+            {% if errors >= 2 %}<line x1="130" y1="65" x2="130" y2="115" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>{% endif %}
+            {% if errors >= 3 %}<line x1="130" y1="75" x2="108" y2="98"  stroke="#333" stroke-width="2.5" stroke-linecap="round"/>{% endif %}
+            {% if errors >= 4 %}<line x1="130" y1="75" x2="152" y2="98"  stroke="#333" stroke-width="2.5" stroke-linecap="round"/>{% endif %}
+            {% if errors >= 5 %}<line x1="130" y1="115" x2="108" y2="145" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>{% endif %}
+            {% if errors >= 6 %}<line x1="130" y1="115" x2="152" y2="145" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>{% endif %}
+        </svg>
+
+        <p id="texte-vies">{{ max_errors - errors }} vie{{ 's' if (max_errors - errors) > 1 else '' }} restante{{ 's' if (max_errors - errors) > 1 else '' }}</p>
+
+        <div id="affichage-mot">
+            {% for lettre in display %}
+                <div class="case-lettre">{{ lettre }}</div>
+            {% endfor %}
+        </div>
+
+        <div id="mauvaises-lettres">
+            {% for lettre in wrong %}
+                <span class="badge-erreur">{{ lettre }}</span>
+            {% endfor %}
+        </div>
+
+        {% if won %}
+            <p id="message-statut">Bravo {{ name }}, vous avez gagné !</p>
+        {% elif lost %}
+            <p id="message-statut">Perdu ! Le mot était : <span class="lettre-revelee">{{ word }}</span></p>
+        {% endif %}
+
+        {% if not won and not lost %}
+        <div id="clavier">
+            {% for lettre in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" %}
+                <form action="/" method="post" style="display:inline;">
+                    <button type="submit" name="letter" value="{{ lettre }}"
+                        class="touche {% if lettre in guessed %}{% if lettre in word %}correcte{% else %}incorrecte{% endif %}{% endif %}"
+                        {% if lettre in guessed %}disabled{% endif %}>
+                        {{ lettre }}
+                    </button>
+                </form>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <a href="/" id="bouton-rejouer">Nouvelle partie</a>
+
+    </div>
+
+{% endif %}
+
+</body>
+</html>
